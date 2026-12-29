@@ -19,9 +19,9 @@ const architecture = [
 ];
 
 const cases = [
-  { name: "Silvestre Building Services", sector: "Construção · Londres", headline: "Presença digital e geração de oportunidades no mercado britânico.", metric: "Conteúdo + mídia paga + site", image: "https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?q=80&w=1800&auto=format&fit=crop" },
-  { name: "Idé Inteligência Construtiva", sector: "Engenharia consultiva", headline: "Posicionamento e comunicação voltados à autoridade técnica e à consultoria.", metric: "Estratégia + conteúdo", image: "https://images.unsplash.com/photo-1503387762-592deb58ef4e?q=80&w=1800&auto=format&fit=crop" },
-  { name: "Pedro Siqueira", sector: "Consultoria tributária", headline: "Construção de autoridade e presença digital para uma nova etapa profissional.", metric: "Marca pessoal + conteúdo", image: "https://images.pexels.com/photos/33175669/pexels-photo-33175669.jpeg?auto=compress&cs=tinysrgb&w=1600" },
+  { name: "Silvestre Building Services", sector: "Construção · Londres", headline: "Presença digital e geração de oportunidades no mercado britânico.", metric: "Conteúdo + mídia paga + site", image: "/cases/silvestre.webp", href: "https://silvestrebuilding.co.uk/", destination: "Site" },
+  { name: "Idé Inteligência Construtiva", sector: "Engenharia consultiva", headline: "Posicionamento e comunicação voltados à autoridade técnica e à consultoria.", metric: "Estratégia + conteúdo", image: "/cases/ide.webp", href: "https://ide.eng.br/", destination: "Site" },
+  { name: "Pedro Siqueira", sector: "Consultoria tributária", headline: "Construção de autoridade e presença digital para uma nova etapa profissional.", metric: "Marca pessoal + conteúdo", image: "/cases/pedro.webp", href: "https://www.instagram.com/peedrosiqueira/", destination: "Instagram" },
 ];
 
 const insights = [["Estratégia", "Marketing não começa no post. Começa na direção."], ["Performance", "Tráfego sem posicionamento acelera o erro."], ["CRM", "O lead não se perde no anúncio. Ele se perde no processo."]];
@@ -79,7 +79,7 @@ function GrowthNetwork() {
 }
 
 function Cases() {
-  return <section id="cases" className="section cases"><div className="container"><Reveal className="section-head row"><div><p className="eyebrow">Cases</p><h2>Estratégia aplicada<br />a negócios reais.</h2></div><p>Menos portfólio. Mais contexto, direção e resultado.</p></Reveal><div className="case-grid">{cases.map((item, index) => <Reveal key={item.name} delay={index * 0.06}><article className="case-card"><div className="case-image" style={{ backgroundImage: `url(${item.image})` }} /><div className="case-overlay" /><div className="case-top"><span>{item.sector}</span><span>0{index + 1}</span></div><div className="case-copy"><p>{item.metric}</p><h3 style={{ fontSize: "clamp(28px, 3vw, 52px)", lineHeight: 1.02, overflowWrap: "break-word" }}>{item.name}</h3><strong>{item.headline}</strong></div></article></Reveal>)}</div></div></section>;
+  return <section id="cases" className="section cases"><div className="container"><Reveal className="section-head row"><div><p className="eyebrow">Cases</p><h2>Estratégia aplicada<br />a negócios reais.</h2></div><p>Menos portfólio. Mais contexto, direção e resultado.</p></Reveal><div className="case-grid">{cases.map((item, index) => <Reveal key={item.name} delay={index * 0.06}><a className="case-card" href={item.href} target="_blank" rel="noopener noreferrer" aria-label={`Conhecer ${item.name} — abrir ${item.destination} em nova aba`} style={{ display: "block", textDecoration: "none", color: "inherit" }}><div className="case-image" style={{ backgroundImage: `url(${item.image})`, backgroundPosition: "center top" }} /><div className="case-overlay" /><div className="case-top"><span>{item.sector}</span><span style={{ display: "inline-flex", alignItems: "center", gap: 4, color: "#fff", background: "rgba(0,0,0,.58)", padding: "6px 9px", borderRadius: 4, whiteSpace: "nowrap" }}>{item.destination} <ArrowRight size={12} style={{ transform: "rotate(-45deg)" }} /></span></div><div className="case-copy"><p>{item.metric}</p><h3 style={{ fontSize: "clamp(28px, 3vw, 52px)", lineHeight: 1.02, overflowWrap: "break-word" }}>{item.name}</h3><strong>{item.headline}</strong></div></a></Reveal>)}</div></div></section>;
 }
 
 function Operation() {
